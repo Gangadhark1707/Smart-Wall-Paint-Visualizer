@@ -1,0 +1,19 @@
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+.angular/
+**/.angular/
+**/.env
+**/.env.*
+!**/.env.example
+.git/
+coverage/
+*.log
+
+# IDE files
+.idea/
+
+# User-uploaded room images
+server/src/uploads/rooms/*
+!server/src/uploads/rooms/.gitkeep

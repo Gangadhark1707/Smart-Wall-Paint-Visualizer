@@ -1,0 +1,126 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.hero {
+  display: grid;
+  gap: 2rem;
+  padding-top: 3rem;
+  padding-bottom: 2.5rem;
+  align-items: center;
+
+  @include desktop-up {
+    grid-template-columns: 1.4fr 1fr;
+  }
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: $color-primary-soft;
+  color: $color-primary;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+h1 {
+  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+  line-height: 1.15;
+  margin: 0 0 1rem;
+}
+
+.subtitle {
+  font-size: 1.05rem;
+  color: $color-text-muted;
+  margin: 0 0 1.75rem;
+  max-width: 60ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.status-card {
+  @include card-surface;
+  padding: 1.5rem;
+
+  h2 {
+    margin: 0 0 1rem;
+    font-size: 1.05rem;
+  }
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+  font-size: 0.95rem;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: $color-warning;
+
+  &.dot-ok {
+    background: $color-success;
+  }
+
+  &.dot-err {
+    background: $color-danger;
+  }
+}
+
+.status-meta {
+  margin: 0.75rem 0 0;
+  font-size: 0.82rem;
+  color: $color-text-muted;
+}
+
+.workflow {
+  padding-top: 1.5rem;
+  padding-bottom: 4rem;
+
+  h2 {
+    margin: 0 0 1.25rem;
+    font-size: 1.35rem;
+  }
+}
+
+.workflow-grid {
+  display: grid;
+  gap: 1.25rem;
+
+  @include tablet-up {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.workflow-card {
+  @include card-surface;
+  padding: 1.4rem;
+
+  .step-num {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: $color-accent;
+    margin-bottom: 0.5rem;
+  }
+
+  h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.05rem;
+  }
+
+  p {
+    margin: 0;
+    color: $color-text-muted;
+    font-size: 0.92rem;
+  }
+}

@@ -1,0 +1,39 @@
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a routerLink="/" class="brand">
+      <span class="brand-swatch" aria-hidden="true"></span>
+      <span class="brand-title">Smart Wall Paint Visualizer</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        Home
+      </a>
+
+      @if (authService.isAuthenticated()) {
+        <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+        <a routerLink="/studio" routerLinkActive="active">Room Studio</a>
+        @if (authService.isAdmin()) {
+          <a routerLink="/admin" routerLinkActive="active">Admin Console</a>
+        }
+      }
+    </nav>
+
+    <div class="nav-actions">
+      @if (authService.isAuthenticated(); as _auth) {
+        @if (authService.currentUser(); as user) {
+          <span class="user-pill">
+            <span class="role-tag" [class.admin]="user.role === 'admin'">{{ user.role }}</span>
+            <span class="user-name">{{ user.name }}</span>
+          </span>
+        }
+        <button type="button" class="btn btn-outline btn-sm" (click)="onLogout()">
+          Sign Out
+        </button>
+      } @else {
+        <a routerLink="/login" class="btn btn-outline btn-sm">Sign In</a>
+        <a routerLink="/register" class="btn btn-primary btn-sm">Create Account</a>
+      }
+    </div>
+  </div>
+</header>

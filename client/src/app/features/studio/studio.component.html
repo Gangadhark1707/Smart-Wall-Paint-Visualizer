@@ -1,0 +1,170 @@
+<section class="studio-page">
+  <div class="container studio-layout">
+    <div class="studio-header">
+      <div>
+        <span class="eyebrow">Room Studio</span>
+        <h1>Create a room project</h1>
+        <p>Upload a room photo, then prepare it for wall selection and paint visualization.</p>
+      </div>
+    </div>
+
+    <div class="studio-grid">
+      <section class="panel upload-panel" aria-labelledby="upload-heading">
+        <h2 id="upload-heading">Room details</h2>
+
+        <div class="form-field">
+          <label for="room-title">Room title</label>
+          <input
+            id="room-title"
+            type="text"
+            maxlength="100"
+            [(ngModel)]="title"
+            placeholder="e.g. Coastal living room"
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="room-type">Room type</label>
+          <select id="room-type" [(ngModel)]="roomType">
+            @for (type of roomTypes; track type) {
+              <option [value]="type">{{ type }}</option>
+            }
+          </select>
+        </div>
+
+        <label class="upload-area" for="room-image">
+          <input
+            id="room-image"
+            type="file"
+            accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+            (change)="onFileSelected($event)"
+          />
+          <span class="upload-icon" aria-hidden="true">+</span>
+          <strong>{{ selectedFile ? selectedFile.name : 'Choose a room image' }}</strong>
+          <small>JPG or PNG, maximum 10 MB</small>
+        </label>
+
+        @if (isUploading) {
+          <div class="upload-progress" role="progressbar"
+            [attr.aria-valuenow]="uploadProgress" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-track">
+              <div class="progress-fill" [style.width.%]="uploadProgress"></div>
+            </div>
+            <span>{{ uploadProgress }}%</span>
+          </div>
+        }
+
+        <button
+          type="button"
+          class="btn btn-primary upload-button"
+          [disabled]="isUploading || !selectedFile"
+          (click)="upload()"
+        >
+          {{ isUploading ? 'Saving room...' : 'Create room project' }}
+        </button>
+      </section>
+
+      <section class="panel canvas-panel" aria-labelledby="preview-heading">
+        <div class="canvas-heading">
+          <h2 id="preview-heading">Room preview</h2>
+          @if (uploadedProject) {
+            <span class="project-badge">Saved</span>
+          }
+        </div>
+
+        @if (uploadedImageUrl) {
+          <img class="room-image" [src]="uploadedImageUrl" [alt]="uploadedProject?.title || 'Uploaded room'" />
+        } @else if (previewUrl) {
+          <div class="preview-wrap">
+            <img class="room-image" [src]="previewUrl" alt="Selected room preview" />
+            <span class="preview-label">Preview before upload</span>
+          </div>
+        } @else {
+          <div class="empty-preview">
+            <span class="empty-icon" aria-hidden="true"></span>
+            <strong>No room image selected</strong>
+            <p>Select a JPG or PNG to preview it here.</p>
+          </div>
+        }
+      </section>
+    </div>
+
+    <section class="panel saved-projects-panel" aria-labelledby="saved-projects-heading">
+      <div class="saved-heading">
+        <div>
+          <span class="eyebrow">Your library</span>
+          <h2 id="saved-projects-heading">Saved Room Projects</h2>
+        </div>
+        <button
+          type="button"
+          class="btn btn-outline btn-sm"
+          [disabled]="isLoadingProjects"
+          (click)="loadSavedProjects()"
+        >
+          {{ isLoadingProjects ? 'Loading...' : 'Refresh' }}
+        </button>
+      </div>
+
+      @if (isLoadingProjects) {
+        <div class="projects-state loading-state" role="status">
+          <span class="loading-spinner"></span>
+          <span>Loading saved rooms...</span>
+        </div>
+      } @else if (projectsLoadError) {
+        <div class="projects-state error-state" role="alert">
+          <strong>Saved projects could not be loaded</strong>
+          <p>{{ projectsLoadError }}</p>
+          <button type="button" class="btn btn-outline btn-sm" (click)="loadSavedProjects()">
+            Try again
+          </button>
+        </div>
+      } @else if (savedProjects.length === 0) {
+        <div class="projects-state empty-state">
+          <strong>No saved room projects yet</strong>
+          <p>Upload a room photo above to create your first project.</p>
+        </div>
+      } @else {
+        <div class="project-grid">
+          @for (project of savedProjects; track project.id) {
+            <article class="project-card" [class.active]="uploadedProject?.id === project.id">
+              <div class="project-thumbnail">
+                @if (projectImageUrls.get(project.id); as imageUrl) {
+                  <img [src]="imageUrl" [alt]="project.title" />
+                } @else {
+                  <div class="thumbnail-loading">Loading image...</div>
+                }
+              </div>
+              <div class="project-card-body">
+                <div class="project-card-heading">
+                  <div>
+                    <h3>{{ project.title }}</h3>
+                    <p>{{ project.roomType }}</p>
+                  </div>
+                  @if (uploadedProject?.id === project.id) {
+                    <span class="project-badge">Open</span>
+                  }
+                </div>
+                <time [attr.datetime]="project.createdAt">
+                  Created {{ project.createdAt | date:'mediumDate' }}
+                </time>
+                <div class="project-actions">
+                  <button type="button" class="btn btn-primary btn-sm" (click)="openProject(project)">
+                    Open
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-outline btn-sm delete-button"
+                    [disabled]="deletingProjectId === project.id"
+                    (click)="deleteProject(project)"
+                  >
+                    {{ deletingProjectId === project.id ? 'Deleting...' : 'Delete' }}
+                  </button>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </section>
+  </div>
+</section>

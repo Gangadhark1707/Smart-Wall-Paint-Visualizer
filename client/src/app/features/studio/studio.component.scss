@@ -1,0 +1,349 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.studio-page {
+  padding: 2.5rem 0 3rem;
+}
+
+.studio-header {
+  margin-bottom: 1.5rem;
+
+  h1 {
+    margin: 0.35rem 0 0.35rem;
+  }
+
+  p {
+    margin: 0;
+    color: $color-text-muted;
+  }
+}
+
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: $color-primary;
+}
+
+.studio-grid {
+  display: grid;
+  gap: 1.25rem;
+
+  @include desktop-up {
+    grid-template-columns: 340px minmax(0, 1fr);
+  }
+}
+
+.panel {
+  @include card-surface;
+  padding: 1.25rem;
+
+  h2 {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+  }
+}
+
+.form-field select {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background: $color-surface;
+  color: $color-text;
+}
+
+.upload-area {
+  min-height: 150px;
+  margin-top: 0.25rem;
+  border: 1.5px dashed $color-border;
+  border-radius: $radius-lg;
+  background: $color-surface-muted;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  text-align: center;
+  cursor: pointer;
+
+  input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  small {
+    color: $color-text-muted;
+  }
+}
+
+.upload-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: $color-primary-soft;
+  color: $color-primary;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.upload-progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: $color-text-muted;
+}
+
+.progress-track {
+  height: 7px;
+  border-radius: 999px;
+  background: $color-border;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: $color-primary;
+  transition: width 0.15s ease;
+}
+
+.upload-button {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.canvas-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.project-badge {
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  background: $color-success-soft;
+  color: $color-success;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.canvas-panel {
+  min-height: 520px;
+}
+
+.room-image,
+.preview-wrap {
+  width: 100%;
+  max-height: 620px;
+  border-radius: $radius-lg;
+}
+
+.room-image {
+  display: block;
+  object-fit: contain;
+  background: $color-surface-muted;
+}
+
+.preview-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.preview-label {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: $color-text;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.empty-preview {
+  min-height: 430px;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  background: $color-surface-muted;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: $color-text-muted;
+
+  p {
+    margin: 0.25rem 0 0;
+  }
+}
+
+.empty-icon {
+  width: 56px;
+  height: 56px;
+  border: 8px solid $color-primary-soft;
+  border-top-color: $color-primary;
+  border-radius: 50%;
+  margin-bottom: 0.75rem;
+}
+
+.saved-projects-panel {
+  margin-top: 1.25rem;
+}
+
+.saved-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  h2 {
+    margin: 0.25rem 0 0;
+  }
+}
+
+.projects-state {
+  min-height: 150px;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  background: $color-surface-muted;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: $color-text-muted;
+
+  p {
+    margin: 0.25rem 0 0.75rem;
+  }
+}
+
+.loading-state {
+  flex-direction: row;
+  gap: 0.75rem;
+}
+
+.loading-spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid $color-border;
+  border-top-color: $color-primary;
+  border-radius: 50%;
+  animation: studio-spin 0.75s linear infinite;
+}
+
+.error-state {
+  color: $color-danger;
+  background: $color-danger-soft;
+  border-color: rgba($color-danger, 0.25);
+}
+
+.project-grid {
+  display: grid;
+  gap: 1rem;
+
+  @include tablet-up {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include desktop-up {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.project-card {
+  overflow: hidden;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  background: $color-surface;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+
+  &.active {
+    border-color: $color-primary;
+    box-shadow: 0 0 0 2px $color-primary-soft;
+  }
+}
+
+.project-thumbnail {
+  height: 170px;
+  background: $color-surface-muted;
+  border-bottom: 1px solid $color-border;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.thumbnail-loading {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: $color-text-muted;
+  font-size: 0.82rem;
+}
+
+.project-card-body {
+  padding: 1rem;
+}
+
+.project-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+
+  h3 {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  p {
+    margin: 0.15rem 0 0;
+    color: $color-text-muted;
+    font-size: 0.85rem;
+  }
+}
+
+.project-card-body time {
+  display: block;
+  margin-top: 0.75rem;
+  color: $color-text-muted;
+  font-size: 0.78rem;
+}
+
+.project-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+
+  .btn {
+    flex: 1;
+  }
+}
+
+.delete-button {
+  color: $color-danger;
+  border-color: rgba($color-danger, 0.35);
+
+  &:hover:not(:disabled) {
+    background: $color-danger-soft;
+  }
+}
+
+@keyframes studio-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,41 @@
+<section class="auth-page container">
+  <div class="auth-card">
+    <h1>Sign In</h1>
+    <p class="auth-subtitle">Access your saved room designs and wall paint studio.</p>
+
+    @if (errorMessage(); as error) {
+      <div class="alert-error" role="alert">{{ error }}</div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <div class="form-field">
+        <label for="email">Email Address</label>
+        <input id="email" type="email" formControlName="email" placeholder="you@example.com" />
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <span class="field-error">Please enter a valid email address.</span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="password">Password</label>
+        <input id="password" type="password" formControlName="password" placeholder="••••••••" />
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <span class="field-error">Password is required.</span>
+        }
+      </div>
+
+      <button type="submit" class="btn btn-primary full-width" [disabled]="submitting()">
+        @if (submitting()) {
+          <app-loading-spinner [size]="16" label="Signing in..." />
+        } @else {
+          Sign In
+        }
+      </button>
+    </form>
+
+    <p class="auth-footer">
+      New to Smart Wall Paint Visualizer?
+      <a routerLink="/register">Create an account</a>
+    </p>
+  </div>
+</section>
