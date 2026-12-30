@@ -59,11 +59,13 @@ function errorHandler(err, req, res, next) {
     message = 'Internal server error';
     details = undefined;
   }
-
-  if (env.NODE_ENV === 'development' && statusCode >= 500) {
-    console.error('[ServerError]', err);
-  }
-
+if (statusCode >= 500) {
+  console.error('[ServerError]', {
+    name: err.name,
+    message: err.message,
+    stack: err.stack
+  });
+}
   const payload = {
     success: false,
     error: {
