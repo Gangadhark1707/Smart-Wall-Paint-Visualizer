@@ -16,7 +16,7 @@ function signAccessToken(user) {
     env.JWT_SECRET,
     {
       algorithm: 'HS256',
-      expiresIn: env.JWT_EXPIRES_IN
+      expiresIn: 'id'
     }
   );
 }
